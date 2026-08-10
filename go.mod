@@ -4,6 +4,8 @@ go 1.26.0
 
 toolchain go1.26.5
 
+replace github.com/limike954/trajectory-data-00013/pkg/git => ./pkg/git
+
 require (
 	github.com/google/go-containerregistry v0.21.7
 	github.com/google/go-github/v28 v28.1.1
