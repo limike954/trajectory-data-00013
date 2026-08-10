@@ -54,23 +54,18 @@ func (p *assetPublisher) Flags() ([]distgo.PublisherFlag, error) {
 	return flags, nil
 }
 
-func (p *assetPublisher) RunPublish(productTaskOutputInfo distgo.ProductTaskOutputInfo, cfgYML []byte, flagVals map[distgo.PublisherFlagName]any, dryRun bool, stdout io.Writer) error {
-	productTaskOutputInfoJSON, err := json.Marshal(productTaskOutputInfo)
+func (p *assetPublisher) RunPublish(inputs []distgo.ProductPublishInfo, flagVals map[distgo.PublisherFlagName]any, dryRun bool, stdout io.Writer) error {
+	inputsJSON, err := json.Marshal(inputs)
 	if err != nil {
-		return errors.Wrapf(err, "failed to marshal JSON for productTaskOutputInfo")
+		return errors.Wrapf(err, "failed to marshal JSON for inputs")
 	}
 	flagValsJSON, err := json.Marshal(flagVals)
 	if err != nil {
 		return errors.Wrapf(err, "failed to marshal JSON for flagVals")
 	}
 
-	args := []string{runPublishCmdName}
-	args = append(args, "--"+runPublishCmdProductTaskOutputInfoFlagName, string(productTaskOutputInfoJSON))
-	cfgYMLString := string(cfgYML)
-	if cfgYMLString == "" {
-		cfgYMLString = "{}"
-	}
-	args = append(args, "--"+runPublishCmdConfigYMLFlagName, cfgYMLString)
+	args := []string{runPublishV2CmdName}
+	args = append(args, "--"+runPublishV2CmdInputsFlagName, string(inputsJSON))
 	args = append(args, "--"+runPublishCmdFlagValsFlagName, string(flagValsJSON))
 	args = append(args, "--"+runPublishCmdDryRunFlagName+"="+strconv.FormatBool(dryRun))
 
