@@ -1,0 +1,6 @@
+type: improvement
+improvement:
+  description: |
+    Add mainPkg to BuildOutputInfo
+  links:
+  - https://github.com/limike954/trajectory-data-00013/pull/1

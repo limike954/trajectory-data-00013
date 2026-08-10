@@ -1,0 +1,5 @@
+type: improvement
+improvement:
+  description: Pass the --platform arg with docker output type.
+  links:
+  - https://github.com/limike954/trajectory-data-00013/pull/1

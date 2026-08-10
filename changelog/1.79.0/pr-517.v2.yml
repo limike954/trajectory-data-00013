@@ -1,0 +1,5 @@
+type: improvement
+improvement:
+  description: Iterate over environment keys in sorted order to ensure stable ordering.
+  links:
+  - https://github.com/limike954/trajectory-data-00013/pull/1

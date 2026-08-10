@@ -1,0 +1,5 @@
+type: fix
+fix:
+  description: Ensures that tests run by the dockerbuildertester harness work properly with Go modules.
+  links:
+  - https://github.com/limike954/trajectory-data-00013/pull/1

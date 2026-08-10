@@ -1,0 +1,5 @@
+type: improvement
+improvement:
+  description: Add product name support to artifactory publisher
+  links:
+  - https://github.com/limike954/trajectory-data-00013/pull/1

@@ -1,0 +1,5 @@
+type: feature
+feature:
+  description: Include git remote and web url in maven pom.xml
+  links:
+  - https://github.com/limike954/trajectory-data-00013/pull/1

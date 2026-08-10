@@ -1,0 +1,5 @@
+type: improvement
+improvement:
+  description: Use go1.21.1
+  links:
+  - https://github.com/limike954/trajectory-data-00013/pull/1
