@@ -81,7 +81,10 @@ func Run(projectInfo distgo.ProjectInfo, productParam distgo.ProductParam, publi
 	if productParam.Publish != nil {
 		publishCfgBytes = productParam.Publish.PublishInfo[distgo.PublisherTypeID(publisherType)].ConfigBytes
 	}
-	if err := publisher.RunPublish(productTaskOutputInfo, publishCfgBytes, flagVals, dryRun, stdout); err != nil {
+	if err := publisher.RunPublish([]distgo.ProductPublishInfo{{
+		ProductTaskOutputInfo: productTaskOutputInfo,
+		PublisherConfigYML:    publishCfgBytes,
+	}}, flagVals, dryRun, stdout); err != nil {
 		return errors.Wrapf(err, "failed to publish %s using %s publisher", productParam.ID, publisherType)
 	}
 
